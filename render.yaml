@@ -16,4 +16,4 @@ services:
       - key: USE_MOCK_WEATHER
         value: "false"
       - key: CORS_ORIGINS
-        value: http://localhost:3000
+        value: https://py-yield.vercel.app,http://localhost:3000
