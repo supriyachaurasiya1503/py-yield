@@ -101,8 +101,8 @@ Maps Static API enabled, and billing active on the Google Cloud project.
 ### 1. Clone
 
 ```bash
-git clone https://github.com/shubham-KMX/PV-Yield.git
-cd PV-Yield
+git clone https://github.com/supriyachaurasiya1503/py-yield.git
+cd py-yield
 ```
 
 ### 2. Backend
