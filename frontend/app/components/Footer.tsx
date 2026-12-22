@@ -24,13 +24,19 @@ export default function Footer() {
             <h5 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#f0a97e]">
               Product
             </h5>
-            {["Analyze my roof", "How it works", "Methodology"].map((t) => (
+            {[
+              { label: "Analyze my roof", href: "#analyze" },
+              { label: "How it works", href: "#how" },
+              { label: "Sample report", href: "#results" },
+              { label: "GitHub Repository", href: "https://github.com/supriyachaurasiya1503/py-yield", external: true },
+            ].map((item) => (
               <a
-                key={t}
-                href="#"
+                key={item.label}
+                href={item.href}
+                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="mb-2 block text-sm text-[#c9b3a4] transition-colors hover:text-white"
               >
-                {t}
+                {item.label}
               </a>
             ))}
           </div>
@@ -40,20 +46,37 @@ export default function Footer() {
             <h5 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#f0a97e]">
               Data sources
             </h5>
-            {["Google Maps", "NASA POWER", "NREL PVWatts"].map((t) => (
+            {[
+              { label: "Google Maps", href: "https://developers.google.com/maps" },
+              { label: "EU JRC PVGIS", href: "https://re.jrc.ec.europa.eu/pvgis/" },
+              { label: "NASA POWER", href: "https://power.larc.nasa.gov/" },
+              { label: "NREL PVWatts", href: "https://pvwatts.nrel.gov/" },
+            ].map((item) => (
               <a
-                key={t}
-                href="#"
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mb-2 block text-sm text-[#c9b3a4] transition-colors hover:text-white"
               >
-                {t}
+                {item.label}
               </a>
             ))}
           </div>
         </div>
 
-        <div className="mt-8 flex justify-between border-t border-[#3a281e] pt-5 text-xs text-[#9c7a63]">
-          <span>© 2026 PV-Yield</span>
+        <div className="mt-8 flex flex-col gap-2 border-t border-[#3a281e] pt-5 text-xs text-[#9c7a63] sm:flex-row sm:justify-between">
+          <span>
+            © 2026 PV-Yield · Built by{" "}
+            <a
+              href="https://github.com/supriyachaurasiya1503"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#e8d5c5] underline-offset-2 hover:underline"
+            >
+              Supriya Chaurasiya
+            </a>
+          </span>
           <span>Estimates only — confirm with a certified installer.</span>
         </div>
       </div>

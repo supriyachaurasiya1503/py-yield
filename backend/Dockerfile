@@ -22,9 +22,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY sample_data ./sample_data
 
-# The model weights (~40 MB) download to .cache on first segmentation.
-# Hosts with an ephemeral filesystem will re-download on cold start.
+# Pre-download MobileSAM weights (~40 MB) into .cache/models so cold starts
+# do not time out fetching them on the first segmentation request.
 ENV KMP_DUPLICATE_LIB_OK=TRUE
+RUN python -c "from app.services.sam_model import _ensure_weights; _ensure_weights()"
 
 # Most container hosts inject $PORT. Default to 8000 locally.
 ENV PORT=8000

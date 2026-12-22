@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: pv-yield-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: GOOGLE_MAPS_API_KEY
+        value: demo-mock-mode
+      - key: USE_MOCK_GEOCODING
+        value: "true"
+      - key: USE_MOCK_IMAGERY
+        value: "true"
+      - key: USE_MOCK_WEATHER
+        value: "false"
+      - key: CORS_ORIGINS
+        value: http://localhost:3000

@@ -53,19 +53,19 @@ export default function Hero({ onGeocoded }: HeroProps) {
           Rooftop solar, measured not guessed
         </span>
 
-        <h1 className="text-[54px] font-extrabold leading-[1.05] tracking-[-1.5px]">
+        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[54px] sm:leading-[1.05]">
           Know what your roof can
           <br />
           <span className="text-sunset-gradient">earn from the sun</span>
         </h1>
 
-        <p className="mx-auto mt-[18px] max-w-[560px] text-lg leading-relaxed text-sunset-muted">
+        <p className="mx-auto mt-[18px] max-w-[560px] text-base leading-relaxed text-sunset-muted sm:text-lg">
           Enter your address and get a real solar feasibility report — roof
           area, panel count, yearly generation and savings — in seconds.
         </p>
 
         {/* search */}
-        <div className="relative z-[1] mx-auto mt-8 flex max-w-[620px] gap-2.5 rounded-2xl border border-sunset-line bg-white p-2 shadow-[0_14px_44px_rgba(249,115,22,0.14)]">
+        <div className="relative z-[1] mx-auto mt-8 flex max-w-[620px] flex-col gap-2.5 rounded-2xl border border-sunset-line bg-white p-2 shadow-[0_14px_44px_rgba(249,115,22,0.14)] sm:flex-row">
           <input
             value={address}
             onChange={(e) => setAddress(e.target.value)}
@@ -76,7 +76,7 @@ export default function Hero({ onGeocoded }: HeroProps) {
           <button
             onClick={handleAnalyze}
             disabled={loading}
-            className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-br from-sunset-orange-lt to-sunset-orange px-[26px] py-3.5 text-[15px] font-bold text-white shadow-[0_6px_20px_rgba(249,115,22,0.4)] transition-transform hover:scale-[1.02] disabled:opacity-70"
+            className="flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-br from-sunset-orange-lt to-sunset-orange px-[26px] py-3.5 text-[15px] font-bold text-white shadow-[0_6px_20px_rgba(249,115,22,0.4)] transition-transform hover:scale-[1.02] disabled:opacity-70"
           >
             {loading ? (
               <>

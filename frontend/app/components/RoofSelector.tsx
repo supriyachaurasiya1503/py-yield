@@ -14,7 +14,6 @@ import { MousePointerClick, Pencil, RotateCcw, Sparkles } from "lucide-react";
 import { satelliteImageUrl } from "@/lib/api";
 
 const NATIVE_SIZE = 1280; // px, the backend's satellite image dimension
-const DISPLAY_SIZE = 560; // px, how big we render it
 
 type Mode = "points" | "polygon";
 type Pt = [number, number]; // native-pixel coordinates
@@ -51,12 +50,6 @@ export default function RoofSelector({
     setMarks((prev) => [...prev, [nx, ny]]);
   }
 
-  // Back to display px for drawing the markers on top of the image.
-  const toDisplay = ([nx, ny]: Pt): [number, number] => {
-    const s = DISPLAY_SIZE / NATIVE_SIZE;
-    return [nx * s, ny * s];
-  };
-
   function analyze() {
     if (marks.length === 0) return;
     if (mode === "polygon") onAnalyze({ polygon: marks });
@@ -80,44 +73,41 @@ export default function RoofSelector({
       {/* the image + click layer */}
       <div
         onClick={handleClick}
-        className="relative mx-auto cursor-crosshair overflow-hidden rounded-2xl border border-sunset-line shadow-[0_10px_30px_rgba(180,120,80,0.15)]"
-        style={{ width: DISPLAY_SIZE, height: DISPLAY_SIZE }}
+        className="relative mx-auto aspect-square w-full max-w-[560px] cursor-crosshair overflow-hidden rounded-2xl border border-sunset-line shadow-[0_10px_30px_rgba(180,120,80,0.15)]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={imgRef}
           src={satelliteImageUrl({ lat, lng })}
           alt="Your rooftop"
-          width={DISPLAY_SIZE}
-          height={DISPLAY_SIZE}
-          className="block select-none"
+          className="block h-full w-full select-none object-cover"
           draggable={false}
         />
 
         {/* polygon outline */}
         {mode === "polygon" && marks.length > 1 && (
           <svg
-            className="pointer-events-none absolute inset-0"
-            width={DISPLAY_SIZE}
-            height={DISPLAY_SIZE}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox={`0 0 ${NATIVE_SIZE} ${NATIVE_SIZE}`}
           >
             <polygon
-              points={marks.map(toDisplay).map(([x, y]) => `${x},${y}`).join(" ")}
+              points={marks.map(([x, y]) => `${x},${y}`).join(" ")}
               fill="rgba(249,115,22,0.25)"
               stroke="#f97316"
-              strokeWidth={2}
+              strokeWidth={4}
             />
           </svg>
         )}
 
         {/* click markers */}
-        {marks.map((m, i) => {
-          const [x, y] = toDisplay(m);
+        {marks.map(([nx, ny], i) => {
+          const leftPct = (nx / NATIVE_SIZE) * 100;
+          const topPct = (ny / NATIVE_SIZE) * 100;
           return (
             <span
               key={i}
               className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-sunset-orange shadow"
-              style={{ left: x, top: y }}
+              style={{ left: `${leftPct}%`, top: `${topPct}%` }}
             />
           );
         })}
